@@ -1,42 +1,62 @@
 @charset "UTF-8";
 
+/*
+Last updated in this file:
+Thu, 26 NOV 2026
+*/
+
 /* ==========================================================================
-   CONTAINER PRINCIPAL DE INJEÇÃO VIA FETCH (#main-content)
+   MAIN FETCH INJECTION CONTAINER (#main-content)
    ========================================================================== */
 
 .main-iframe {
-    box-sizing: border-box;
     width: 100%;
-    
-    /* 1. Compensação do Header Fixo (40px) + Min Height para estabilidade */
-    padding-top: 40px; 
-    min-height: calc(100vh - 40px); /* Ocupa pelo menos a tela toda menos o topo */
-
-    /* 2. Fluxo e Ancoragem */
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
+    min-height: 0;
+    flex: 1 0 auto;
     position: relative;
     z-index: 1;
-    
-    /* Reset de bordas e margens */
-    margin: 0;
-    border: var(--cor-bordas-dgt, none);
 
-    /* 3. Suavidade no carregamento do Fetch (Fade In do JS) */
+    /* Internal flow */
+    display: flex;
+    flex-direction: column;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+
+    /* Border and transition during Fetch loading */
+    border: none;
     opacity: 1;
-    transition: opacity 0.3s ease-in-out;
+    transition: opacity 0.25s ease-out;
 }
 
-/* Opcional: Classe utilitária que seu JS pode togglear durante o Fetch */
+/* Utility class triggered by JS during Fetch */
 .main-iframe.loading {
     opacity: 0.3;
     pointer-events: none;
 }
 
-/* --- 📱 RESPONSIVIDADE --- */
-@media (max-width: 768px) {
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (4-Tier Scale)
+   Base (> 1024px): Notebooks & Desktop Screens
+   ========================================================================== */
+
+/* Tier 2: Medium — Tablets (Landscape & Portrait) */
+@media (max-width: 1024px) {
     .main-iframe {
-        padding-top: 40px; /* Mantém o alinhamento com a barra superior mobile */
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+}
+
+/* Tier 3: Medium-Small — Mobile Landscape */
+@media (max-width: 767px) {
+    .main-iframe {
+        transition-duration: 0.2s;
+    }
+}
+
+/* Tier 4: Small — Mobile Portrait */
+@media (max-width: 480px) {
+    .main-iframe {
+        transition-duration: 0.18s;
     }
 }

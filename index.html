@@ -1,365 +1,364 @@
 <!-- Estrutura Inicial da LandPage -->
-<!-- Last update: 15/08/2026 as 12:26 -->
-<!-- Last Deploy: 15/08/2026 as 12:53 -->
+<!-- Last update deploy: 27/11/2026 as 09:05 -->
 <!-- NÃO ESQUECER DE ATUALIZAR AS CHAVES ANTES DE EXECUTAR -->
 
+<!-- TOM LEE PORTAL - Estrutura Base (v1.4) -->
 <!DOCTYPE html>
 <html lang="pt-br">
-    <head>
+<head>
+    <!-- Global Operation Keys (Local Test, Apache Server, Production Server) -->
+    <script>
+        window.globaLib = {
+            // Displays console logs, status (true = Debugging | false = Final Environment)
+            sttsConsole: false,
 
-        <!-- Chaves de Operação (Teste Local, Servidor Apache, Servidor Produção) -->
-        <script>
-            
-            //Legenda statusConsole - Exibe Prins para Debug;
-            //false - No messages in the console
-            //true - Print messages status in the console - Debugging
-            sessionStorage.setItem("statusConsole", true)
+            // Routing Environment (-1 = Live Server w/# | 0 = Apache .htaccess | 1 = /testefiles/ 404.html)
+            envDebug: 1,
 
-            //Legenda proEnvironment
-            // -1 / - live server - URL c/#
-            // 0 / - Apache ***htaccess***
-            // 1 /testefiles/ ***404.html***
-            sessionStorage.setItem("proEnvironment", 1);
+            // Production Environments (0 = Staging/Testing | 1 = Production)
+            envPro: 1
+        };
 
-            //Legenda localEnvironment
-            // 0 ambiente de testes
-            // 1 ambiente de produção
-            sessionStorage.setItem("localEnvironment", 1);
+        if (globaLib.sttsConsole) {
+            console.log("⚙️ Initialization Keys (globaLib):", globaLib);
+        }
+    </script>
 
-            //Legenda statusHome
-            //false - Carregamento inicial
-            //true - Operação interna de páginas - Apenas testar páginas específicas!
-            sessionStorage.setItem("statusHome", "false"); //Always keep false
+    <!-- Initial Information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Tom Lee Digital Studio">
 
-            //Legenda statusADM
-            //false - ADM is not logged
-            //true - ADM is logged
-            sessionStorage.setItem("ADMstatus", null) //Always keep null
+    <!-- Site Icon (SVG Typographic Favicon) -->
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231D1D1F'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system, BlinkMacSystemFont, sans-serif' font-weight='800' font-size='50' letter-spacing='2' fill='%23F5F5F7'>TL</text></svg>">
 
-            //Legenda scroll status
-            //false - home, carregamento padrão
-            //true - home, carregar e ir para âncora
-            sessionStorage.setItem("scrollStatus", false); //Always keep false
-        </script>
+    <!-- SEO -->
+    <title>Tom Lee Portal | B2B Solutions, Workflow, AI, Content & Academy</title>
+    <meta name="description" content="Digital portal and studio focused on B2B solutions, workflow optimization, artificial intelligence, technical content, and academy.">
+    <meta name="keywords" content="B2B Solutions, Workflow, Artificial Intelligence, AI, Content, Technical Content, Academy, Web Development, Automation, Tom Lee Portal">
 
-        <!-- Informações Iniciais -->
-        <meta charset="UTF-8">
+    <!-- Font Awesome 7.3.1 -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 
-        <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1.0">
+    <!-- Canonical & Social Meta -->
+    <link rel="canonical" href="https://ewertonsantos07.github.io/tomleeportal/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Tom Lee Portal">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ewertonsantos07.github.io/tomleeportal/">
+    <meta property="og:title" content="Tom Lee Portal | B2B Solutions, Workflow, AI, Content & Academy">
+    <meta property="og:description" content="Explore B2B solutions, workflow, AI, content, and academy in a clear and structured digital portal.">
+    <meta property="og:image" content="https://ewertonsantos07.github.io/tomleeportal/assets/IMG/presentation-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
-        <!-- Exibindo Ícone do Site -->
-        <link 
-            rel="shortcut icon" 
-            type="image/jpeg" 
-            href="assets/IMG/favicon-img.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tom Lee Portal | B2B Solutions, Workflow, AI, Content & Academy">
+    <meta name="twitter:description" content="Explore B2B solutions, workflow, AI, content, and academy in a clear and structured digital portal.">
+    <meta name="twitter:image" content="https://ewertonsantos07.github.io/tomleeportal/assets/IMG/presentation-card.png">
 
-        <!-- SEO MECANISMOS DE BUSCA: TITLE (Essencial para o Google e para o clique) -->
-        <title>Arquitetura Web & Engenharia de Conversão | Soft Coding</title>
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Tom Lee Portal",
+        "url": "https://ewertonsantos07.github.io/tomleeportal/",
+        "description": "Digital portal and studio focused on B2B solutions, workflow optimization, artificial intelligence, content, and academy.",
+        "inLanguage": "en-US"
+    }
+    </script>
 
-        <!-- SEO MECANISMOS DE BUSCA: DESCRIPTION (Com gatilho de ação e limite de caracteres) -->
-        <meta name="description" content="Arquitetura Web, Engenharia de Conversão e RevOps em Curitiba. Soluções em tecnologia e inteligência de dados para escalar negócios.">
+    <!-- 1. Global Modules -->
+    <link rel="stylesheet" href="assets/CSS/theme-colors.css">
+    <link rel="stylesheet" href="assets/CSS/fonts-text.css">
+    <link rel="stylesheet" href="assets/CSS/container-configs.css">
+    <link rel="stylesheet" href="assets/CSS/effects-text.css">
+    <link rel="stylesheet" href="assets/CSS/effects-imgs.css">
+    <link rel="stylesheet" href="assets/CSS/effects-btns.css">
+    <link rel="stylesheet" href="assets/CSS/effects-shadows.css">
 
-        <!-- SEO MECANISMOS DE BUSCA: KEYWORDS (Formatadas e otimizadas) -->
-        <meta name="keywords" content="RevOps Curitiba, Arquitetura de Sistemas, Engenharia de Conversão, Vibe Coding, Business Coding, Desenvolvimento Full-Stack, Software Engineering, Ferramentas de Gestão Personalizadas, Consultoria P&D Tecnologia, Rastreamento de Leads GA4">
+    <!-- 2. Index-Specific Layer (Shell) -->
+    <link rel="stylesheet" href="assets/CSS/0-index/0-index-imports.css">
 
-        <!-- Bloco para importar font-awesome icons para usar -->
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- 3. Home-Specific Layer -->
+    <link rel="stylesheet" href="assets/CSS/1-home/0-home-imports.css">
 
-        <!-- SEO: Define a URL oficial da página para evitar conteúdo duplicado no Google -->
-        <link rel="canonical" href="[https://ewertonsantos07.github.io/soft-coding/](https://ewertonsantos07.github.io/soft-coding/)"/>
+    <!-- Router / Base URL -->
+    <script>
+        if (globaLib.sttsConsole) {
+            console.log("Page Definitions Completed;");
+        }
 
-       <!-- OPEN GRAPH / SOCIAL MEDIA SHARE (WhatsApp, LinkedIn, Facebook) -->
-        <meta property="og:type" content="website">
-        <meta property="og:url" content="https://ewertonsantos07.github.io/soft-coding/">
-        <meta property="og:title" content="Criação de Sites | Arquitetura Web & Engenharia de Conversão">
-        <meta property="og:description" content="Engenharia de Conversão e RevOps em Curitiba. Soluções em tecnologia e inteligência de dados para escalar negócios.">
+        let baseURL = "/";
+        if (globaLib.envDebug === -1 || globaLib.envDebug === 0) {
+            baseURL = window.location.pathname.substring(0, window.location.pathname.lastIndexOf("/") + 1);
+        } else if (globaLib.envDebug === 1) {
+            baseURL = globaLib.envPro === 0 ? "/testefiles/" : "/tomleeportal/";
+        }
 
-        <meta property="og:image" content="https://ewertonsantos07.github.io/soft-coding/assets/IMG/Footer-banner.jpg">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
+        const baseTag = document.createElement("base");
+        baseTag.href = baseURL;
+        document.head.prepend(baseTag);
 
-        <!-- TWITTER CARDS -->
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Criação de Sites | Arquitetura Web & Engenharia de Conversão">
-        <meta name="twitter:description" content="Engenharia de Conversão e RevOps em Curitiba. Soluções em tecnologia e inteligência de dados para escalar negócios.">
-        <meta name="twitter:image" content="https://ewertonsantos07.github.io/soft-coding/assets/IMG/Footer-banner.jpg">
+        window.globaLib.baseDomain = baseURL;
+        window.globaLib.currentDomain = `${window.location.origin}${baseURL}`;
 
-        <!-- Variáveis de base -->
-        <link rel="stylesheet" href="assets/CSS/var-colors.css">
-        <link rel="stylesheet" href="assets/CSS/var-fonts.css">
+        const rotaHash = window.location.hash.replace(/^#\/?/, "").trim();
+        const rotaPath = window.location.pathname
+            .replace(baseURL, "")
+            .replace(/^\/+|\/+$/g, "")
+            .replace(/^index\.html$/i, "")
+            .trim();
 
-        <!-- Link Principal com a Folha de Estilos - Somente index -->
-        <link rel="stylesheet" type="text/css" href="assets/CSS/0-index/0-index.css">
+        window.globaLib.stringTarget = rotaHash || rotaPath || "home";
 
-        <!-- Folha de Estilo da HOME - Carregada no Index para o Fetch -->
-        <link rel="stylesheet" type="text/css" href="assets/CSS/1-home/0-home.css">
+        if (globaLib.sttsConsole) {
+            console.log("\n⚙️ Routing Variables (globaLib):", globaLib);
+        }
+    </script>
 
-        <!-- Folha de Estilo da POLITICA - Carregada no Index para o Fetch -->
-        <!-- <link rel="stylesheet" type="text/css" href="assets/CSS/2-politica/0-politica.css"> -->
+    <!-- Check ADM Session: If True monitoring GA4/GTM OFF || If False monitoring GA4/GTM ON -->
+    <script>
+        (() => {
+            const COOKIE_NAME = "GA_EXCLUDE_ADM";
 
-        <!-- Dominio - ROTEADOR -->
-        <script>
+            if (window.location.hash === "#adm") {
+                const expiraEm = Date.now() + (365 * 24 * 60 * 60 * 1000);
+                document.cookie = `${COOKIE_NAME}=${expiraEm}; max-age=31536000; path=/; SameSite=Lax`;
 
-            // Definindo Raiz do Diretório
-            const currentEnvironment = sessionStorage.getItem("proEnvironment")
-            const currentLocal = sessionStorage.getItem("localEnvironment")
-            const intproEnvironment = parseInt(currentEnvironment)
-            const intcurLocal = parseInt(currentLocal)
-            let baseURL = null;
-            if (intproEnvironment === -1) {
-                // Pega o caminho da pasta atual dinamicamente
-                baseURL = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
-            } else if (intproEnvironment === 0) {
-                baseURL = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
-            } else if (intproEnvironment === 1) {
-
-                //Verificando se é ambiente de teste ou produção definitiva
-                if (intcurLocal === 0) {
-                    baseURL = "/testefiles/";
-                } else if (intcurLocal === 1) {
-                    baseURL = "/soft-coding/"
+                if (globaLib.sttsConsole) {
+                    console.log("\n🛠️ ADM MODE ENABLED: Cookie generated.");
                 }
             }
 
-            // Montando Base URL do Diretório
-            let baseTag = document.createElement('base');
-            baseTag.href = baseURL; 
-            document.head.prepend(baseTag);
-            sessionStorage.setItem("pathDomain", baseURL);
-            
-            // Montando Domínio
-            sessionStorage.setItem("currentDomain", `${window.location.origin}${baseURL}`)
-        </script>
+            const cookieADM = document.cookie
+                .split("; ")
+                .find((row) => row.startsWith(`${COOKIE_NAME}=`));
 
-        <!-- Check ADM Session: Se True monitoring GA4/GTM OFF || Se False monitoring GA4/GTM on -->
-        <script>
-            const COOKIE_NAME = "GA_EXCLUDE_ADM";
-            const cookies = document.cookie.split('; ');
-            const cookieADM = cookies.find(row => row.startsWith(`${COOKIE_NAME}=`));
-
-            // 1. INTERCEPTADOR: Ativação via URL
-            if (window.location.hash === "#adm") {
-                const expiraEm = Date.now() + (365 * 24 * 60 * 60 * 1000); // 1 ano em ms
-                document.cookie = `${COOKIE_NAME}=${expiraEm}; max-age=31536000; path=/`;
-                
-                console.log("🛠️ MODO ADM ATIVADO: Cookie gerado.");
-                history.replaceState(null, null, window.location.pathname);
-                location.reload(); // Recarrega para aplicar a lógica
-            }
-
-            // 2. A CHAVE MESTRA: Verificação e Alerta
             if (cookieADM) {
-                const dataExpira = parseInt(cookieADM.split('=')[1]);
+                const dataExpira = parseInt(cookieADM.split("=")[1], 10);
                 const diasRestantes = Math.ceil((dataExpira - Date.now()) / (1000 * 60 * 60 * 24));
 
-                sessionStorage.setItem("ADMstatus", "true");
-                console.log(`%c🙈 AMBIENTE ADM: GTM suspenso. Expira em ${diasRestantes} dias.`, "color: #A3FF12;");
-
-                // Alerta visual após o carregamento
-                setTimeout(() => {
-                    alert(`⚠️ MODO ADM ATIVO!\nMonitoramento GTM bloqueado.\nExpiração: ${diasRestantes} dias restantes.`);
-                }, 2300);
+                if (globaLib.sttsConsole) {
+                    console.log(`\n%c🙈 ADM ENVIRONMENT: GTM suspended. Expires in ${diasRestantes} days.`, "color: #A3FF12;");
+                }
             } else {
-                console.log("👁️ MODO USUÁRIO: Monitoramento GTM ativo.");
-        
-                //Google Tag Manager - GTM - The Brain;
-                (function(w,d,s,l,i){
-                    w[l]=w[l]||[];
-                    w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
-                    var f=d.getElementsByTagName(s)[0],
-                        j=d.createElement(s),
-                        dl=l!='dataLayer'?'&l='+l:'';
-                    j.async=true;
-                    j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-                    f.parentNode.insertBefore(j,f);
-                })(window,document,'script','dataLayer','GTM-P9ZNHVHV');
+                if (globaLib.sttsConsole) {
+                    console.log("\n👁️ USER MODE: GTM monitoring active.");
+                }
+
+                (function(w, d, s, l, i) {
+                    w[l] = w[l] || [];
+                    w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+                    var f = d.getElementsByTagName(s)[0],
+                        j = d.createElement(s),
+                        dl = l != "dataLayer" ? "&l=" + l : "";
+                    j.async = true;
+                    j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+                    f.parentNode.insertBefore(j, f);
+                })(window, document, "script", "dataLayer", "GTM-P9ZNHVHV");
             }
-        </script>
-    </head>
+        })();
+    </script>
+</head>
+<body>
+    <!-- Barra de Progresso Superior (Inicia invisível) -->
+    <div id="progress-bar-container">
+        <div id="progress-bar"></div>
+    </div>
 
-    <body>
+    <!-- Cabeçalho do Site - NavBar (Tom Lee Portal) -->
+    <header class="tl-header">
+        <div class="tl-header-container">
+            <div class="tl-brand">
+                <div class="tl-brand-link" title="Tom Lee Portal - Start">
+                    <span class="tl-brand-title tl-fx-shine-tracking effect-shadow-default" data-text="TOM LEE">TOM LEE</span>
+                </div>
+            </div>
 
-        <!-- Barra de Progresso Superior (Inicia invisível) -->
-        <div id="progress-bar-container">
-            <div id="progress-bar"></div>
-        </div>
-        
-        <!-- Cabeçalho do Site - NavBar -->
-        <header>
-
-            <!-- Ícone Duas setas pra baixa, elegante - Desliza até a seção; -->
-            <a
-                href="#Engenharia-da-conversao"
-                class="header-btn-start"
-                title="Tour">
-                <i class="fa">&#xf103;</i>
-                
-            </a>
-
-            <!-- Barra de Navegação -->
-            <!-- <div class="navbar"> -->
-                <!-- <a  
-                    id="navbar-home"
-                    class="navbar-text"
-                    target="bloco_central"
-                    data-link="home"
-                    role="button"
-                    style="color: yellowgreen"
-                    title="Criação de Sites">
-                    HOME
-                </a> -->
-
-                <!-- <a  
-                    id="navbar-historico"
-                    class="navbar-text"
-                    target="bloco_central"
-                    data-link="historico"
-                    role="button"
-                    title="Histórico de Sites">
-                    HISTÓRICO
-                </a> -->
-
-                <!-- <a  
-                    id="navbar-blog"
-                    class="navbar-text"
-                    target="bloco_central"
-                    data-link="blog"
-                    role="button"
-                    title="Gestão & Finanças">
-                    BLOG
-                </a> -->
-
-                <!-- <div 
-                    class="navbar-dropdown"> -->
-                    <!-- <a  
-                        id="navbar-servicos"
-                        class="navbar-text"
-                        target="bloco_central"
-                        data-link="servicos"
-                        role="button"
-                        title="Outros Serviços">
-                            SERVIÇOS
-                            <i class="fa fa-angle-down" id="icon-angle-down"></i>
-                    </a> -->
-
-                    <!-- <div
-                        class="dropdown-content">
-                        <a 
-                            id="dropdown-software"
-                            class="dropdown-content-text" 
-                            target="bloco_central"
-                            data-link="software"
-                            role="button"
-                            style="cursor: pointer"
-                            title="Sistema de Gestão">
-                            Software
+            <nav class="navbar" aria-label="Primary Navigation">
+                <ul class="navbar-list">
+                    <li class="navbar-dropdown">
+                        <a href="#" id="navbar-solucoes" class="navbar-text tl-fx-shine-tracking" role="button" aria-expanded="false" title="B2B Solutions and Technology" data-link="solutions">
+                            SOLUTIONS <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
                         </a>
-                    </div> -->
+                        <ul class="dropdown-content">
+                            <li><a href="#" data-link="sites" title="Web Development, Hosting & Analytics" class="dropmenu-text tl-fx-shine-tracking">Sites</a></li>
+                        </ul>
+                    </li>
 
-                <!-- </div> -->
+                    <li class="navbar-dropdown">
+                        <a href="#" id="navbar-revistas" class="navbar-text tl-fx-shine-tracking" role="button" title="Success Stories, New Technologies & More" data-link="magazines">
+                            MAGAZINES
+                        </a>
+                    </li>
 
-                <!-- <a  
-                    id="navbar-updates"
-                    class="navbar-text"
-                    target="bloco_central"
-                    data-link="updates"
-                    role="button"
-                    title="Controle de Atualizações">
-                    UPDATES
-                </a> -->
+                    <li>
+                        <a href="#" id="navbar-livros" class="navbar-text tl-fx-shine-tracking" data-link="books" role="button" title="Technical Books & Guides">
+                            BOOKS
+                        </a>
+                    </li>
 
-                <!-- <a  
-                    id="navbar-contato"
-                    class="navbar-text"
-                    target="bloco_central"
-                    data-link="contato"
-                    role="button"
-                    title="Contato Criação de Sites">
-                    CONTATO
-                </a> -->
-            <!-- </div>  -->
+                    <li>
+                        <a href="#" id="navbar-covers" class="navbar-text tl-fx-shine-tracking" data-link="songs" role="button" title="Covers, Productions & Albums">
+                            SONGS
+                        </a>
+                    </li>
 
-            <!-- BTN Open Menu Oculto -->
-            <!-- <button 
-                class="open-menu">
-                &#9776;
-            </button> -->
+                    <li>
+                        <a href="#" id="navbar-colecao" class="navbar-text tl-fx-shine-tracking" data-link="collection" role="button" title="Everyday Products, Unboxings & Reviews">
+                            COLLECTION
+                        </a>
+                    </li>
 
-            <!-- Call To Action Link Principal de Conversão -->
-            
-        </header>
+                    <li>
+                        <a href="#" id="navbar-financas" class="navbar-text tl-fx-shine-tracking" data-link="finances" role="button" title="Financial Management & Intelligence">
+                            FINANCES
+                        </a>
+                    </li>
 
-        <!-- Container para exibição de conteúdos via Fetch -->
-        <div id="main-content" class="main-iframe">
-            <!-- O conteúdo de home.html e outras páginas será injetado aqui via JS -->
-        </div>
-
-        <!-- Footer -->
-        <footer>
-
-            <img 
-                class="footer-img"
-                src="assets/IMG/Footer-Banner.png"
-                alt="Soft Coding | Arquitetura Web, Engenharia de Conversão e RevOps em Curitiba" 
-                title="Soft Coding | Arquitetura web & Engenharia de conversão">
-
-            <nav class="footer-btns">
-
-                <!-- Ícone Instagram, elegante - Desliza até a seção; -->
-                <!-- <a
-                    href="#Engenharia-da-conversao"
-                    class="header-btn-start"
-                    title="Tour">
-                    <i class="fa">&#xf103;</i>
-                    
-                </a> -->
-
-                <!-- Link Política de Privacidade -->
-                <a href="#" class="footer-btn-politica">
-                    <i class="fa fa-shield" aria-hidden="true"></i>
-                    <span>Política de Privacidade</span>
-                </a>
-
-                <!-- Link Feedback -->
-                <a href="#" class="footer-btn-feedback">
-                    <i class="fa fa-comment" aria-hidden="true"></i>
-                    <span>Feedback</span>
-                </a>
-
-                <!-- Link voltar ao topo -->
-                <a href="#" class="footer-btn-topo">
-                    <i class="fa fa-arrow-up" aria-hidden="true"></i>
-                    <span>Voltar ao topo</span>
-                </a>
-
+                    <li>
+                        <a href="#" id="navbar-contato" class="navbar-text tl-fx-shine-tracking" data-link="contact" role="button" title="Send Us an Email">
+                            CONTACT
+                        </a>
+                    </li>
+                </ul>
             </nav>
 
-            <div class="cb-footer-credits">
-                <p class="footer-copy">
-                    © 2026 Soft Coding.<br>
-                    Todos os direitos reservados.<br>
-                    Engineered by Soft Coding Team. <i class="fa" title="@soft.coding">&#xf16d;</i>v1.3
-                </p>
+            <button type="button" class="open-menu" aria-label="Open Menu" aria-expanded="false" aria-controls="tl-mobile-menu" data-link="open-menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer & Backdrop -->
+    <div class="tl-mobile-backdrop" data-link="close-menu" aria-hidden="true"></div>
+
+    <aside id="tl-mobile-menu" class="tl-mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+        <div class="tl-mobile-drawer-header">
+            <span class="tl-mobile-drawer-title">NAVIGATION</span>
+            <button type="button" class="close-menu" aria-label="Close Menu" data-link="close-menu">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <nav class="tl-mobile-nav">
+            <ul class="tl-mobile-list">
+                <li class="tl-mobile-group">
+                    <a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="solutions">SOLUTIONS</a>
+                    <ul class="tl-mobile-sublist">
+                        <li><a href="#" class="tl-mobile-sublink tl-fx-shine-tracking" data-link="sites">Sites</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="magazines">MAGAZINES</a></li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="books">BOOKS</a></li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="songs">SONGS</a></li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="collection">COLLECTION</a></li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="finances">FINANCES</a></li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Container para exibição de conteúdos via Fetch -->
+    <div id="main-content" class="main-iframe"></div>
+
+    <!-- Rodapé do Site - Tom Lee Portal -->
+    <footer class="tl-footer">
+        <div class="tl-footer-top">
+            <div class="tl-footer-container tl-footer-top-inner">
+                <div class="tl-footer-col">
+                    <h3 class="tl-footer-heading" title="Tom Lee">Portal</h3>
+                    <ul class="tl-footer-links">
+                        <li><a href="#" data-link="magazines" class="tl-fx-shine-tracking" title="Success Stories, New Technologies & More">Magazines</a></li>
+                        <li><a href="#" data-link="books" class="tl-fx-shine-tracking" title="Technical Books & Guides">Books</a></li>
+                        <li><a href="#" data-link="songs" class="tl-fx-shine-tracking" title="Covers, Productions & Albums">Songs</a></li>
+                        <li><a href="#" data-link="collection" class="tl-fx-shine-tracking" title="Everyday Products, Unboxings & Reviews">Collection</a></li>
+                        <li><a href="#" data-link="finances" class="tl-fx-shine-tracking" title="Financial Management & Intelligence">Finances</a></li>
+                        <li><a href="#" data-link="contact" class="tl-fx-shine-tracking" title="Send Us an Email">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="tl-footer-col">
+                    <h3 class="tl-footer-heading" title="B2B Solutions and Technology">Solutions</h3>
+                    <ul class="tl-footer-links">
+                        <li><a href="#" data-link="sites" class="tl-fx-shine-tracking" title="Web Development, Hosting & Analytics">Sites</a></li>
+                    </ul>
+                </div>
+
+                <div class="tl-footer-col">
+                    <h3 class="tl-footer-heading" title="Helpful Resources & Portal Tools">Resources</h3>
+                    <ul class="tl-footer-links">
+                        <li><a href="#" data-link="notifications" class="tl-fx-shine-tracking" title="News, Events & What's Next">Notifications</a></li>
+                        <li><a href="#" data-link="updates" class="tl-fx-shine-tracking" title="Latest Updates & Version Releases">Updates & Releases</a></li>
+                        <li><a href="#" data-link="academy" class="tl-fx-shine-tracking" title="Courses, Tech Know-How & Career Insights">Academy Hub</a></li>
+                        <li><a href="#" data-link="newsletter" class="tl-fx-shine-tracking" title="Newsletter Subscription & Follow-Up">Newsletter</a></li>
+                        <li><a href="#" data-link="documentation" class="tl-fx-shine-tracking" title="Technical Documentation & Guides">Documentation</a></li>
+                        <li><a href="#" data-link="faq" class="tl-fx-shine-tracking" title="Frequently Asked Questions & Support Forum">FAQ & Help</a></li>
+                        <li><a href="#" data-link="feedback" class="tl-fx-shine-tracking" title="Send Us Your Thoughts & Suggestions">Share Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="tl-footer-col">
+                    <h3 class="tl-footer-heading" title="Customer Support, Assistance & Contributions">Support</h3>
+                    <ul class="tl-footer-links">
+                        <li><a href="#" data-link="support" class="tl-fx-shine-tracking" title="Technical Assistance & Customer Support">Support Desk</a></li>
+                        <li><a href="#" data-link="request" class="tl-fx-shine-tracking" title="Request a Quote or Project Proposal">Service Request</a></li>
+                        <li><a href="#" data-link="contribute" class="tl-fx-shine-tracking" title="Support Our Work & Free Content">Contribute</a></li>
+                    </ul>
+                </div>
+
+                <div class="tl-footer-col">
+                    <h3 class="tl-footer-heading" title="Legal Information, Policies & Compliance">Legal & Privacy</h3>
+                    <ul class="tl-footer-links">
+                        <li><a href="#" data-link="terms" class="tl-fx-shine-tracking" title="Website Terms & Conditions of Use">Terms of Use</a></li>
+                        <li><a href="#" data-link="privacy" class="tl-fx-shine-tracking" title="Data Protection & Privacy Practices">Privacy Policy</a></li>
+                        <li><a href="#" data-link="cookies" class="tl-fx-shine-tracking" title="Cookie Usage & Tracking Preferences">Cookie Policy</a></li>
+                        <li><a href="#" data-link="rights" class="tl-fx-shine-tracking" title="Intellectual Property, Trademarks & Licensing">Copyright and Licenses</a></li>
+                    </ul>
+                </div>
             </div>
-                
-            <!-- <p class="ft-container-direitos-text">
-                Nenhuma parte deste web site poderá ser reproduzida por qualquer meio ou forma sem a prévia autorização do proprietário Ewerton Santos.
-                A violação dos direitos autorais é crime estabelecido na Lei nº 9.610/98 e punido pelo art. 184 do Código Penal.
-            </p> -->
-        </footer>
+        </div>
 
-        <script>
-            console.log("Index carregado, iniciando JS...")
-        </script>
+        <div class="tl-footer-bottom">
+            <div class="tl-footer-container tl-footer-bottom-inner">
+                <div class="tl-footer-brand-row">
+                    <div class="tl-footer-brand-link" title="Tom Lee: Digital Studio">
+                        <span class="tl-footer-brand-title">TOM LEE Solutions</span>
+                    </div>
 
-        <!-- JavaScript Iniciando Leitura DOM -->
-        <script 
-            type="module"
-            src="assets/JAVA/0-index.js?v=1.3">
-        </script>
-    </body>
+                    <a href="#top" title="Back To Top" class="tl-btn tl-btn-dim-shy" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                        Back to top <i class="fa-solid fa-chevron-up tl-top-arrow" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="tl-footer-meta">
+                    <span class="tl-footer-copy">
+                        2026 All rights reserved &copy;
+                        <span class="tl-footer-social" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                        </span>
+                        <span title="Visit Us at Our LinkedIn Page">Tom Lee Solutions.</span>
+                    </span>
+                    <span class="tl-separator" aria-hidden="true">-</span>
+                    <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Curitiba, PR — Brazil</span>
+                    <span class="tl-separator" aria-hidden="true">-</span>
+                    <span><i class="fa-regular fa-envelope" aria-hidden="true"></i> tomleeportal@gmail.com</span>
+                    <span class="tl-separator" aria-hidden="true">-</span>
+                    <span class="tl-version"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> 1.4</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Iniciando Leitura DOM -->
+    <script type="module" src="assets/JAVA/master.js"></script>
+</body>
 </html>
